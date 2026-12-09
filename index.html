@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>خطة الثلاث أيام</title>
+<meta name="claude:search" content="لوحة متابعة لخطة ثلاث أيام قبل انطلاقة تجريبية لمنصة هندسية مع المكاتب الهندسية. فيها جدول زمني بثلاث مسارات (التسويق، التقنية، مكتبة البلوكات)، ومهام تنعلّم إنها خلصت، ونسبة إنجاز، وبوابة جاهزية ليوم الانطلاق، وقرارات معلّقة، ومؤشرات قياس. تشبه مخطط جانت أو لوحة مشروع.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: work plan for a team, calm and direct, like a site supervisor's board
+   IDEA: a construction schedule board (جدول زمني) — lanes x days, ending at the launch milestone
+   PICTURE: the board itself: three lanes across three days, a launch column at the end, progress filling each lane
+   COLOUR and TYPE: eazyBIM navy / brand blue / cyan on white; Cairo 800 titles, Cairo body
+   LAYOUT: title + live progress, then board, then Sunday gate, decisions, after-launch, rules */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08131f);--ink:light-dark(#0E223C,#e8f1fa);--mute:light-dark(#4d6178,#9fb3c8);
+--line:light-dark(#CFDBE8,#1f3348);--soft:light-dark(#f2f7fc,#0e1e30);--card:light-dark(#ffffff,#0f2235);
+--blue:light-dark(#015AAC,#4aa3f0);--navy:light-dark(#0E223C,#cfe0f2);--cyan:#22C3E0;--ok:light-dark(#0a7a55,#3fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balance}
+p{margin:0 0 10px;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}
+.top{background:var(--navy);color:var(--bg)}
+.top .mute{color:light-dark(#b9cde3,#355069)}
+.head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+.stats{display:flex;flex-wrap:wrap;gap:22px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;font-weight:800;color:var(--cyan)}
+.stat span{font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ctl label{font-size:14px}
+input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid #355069;background:transparent;color:inherit;min-height:44px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.top button{background:transparent;color:inherit;border-color:#355069}
+.top button[aria-pressed=true]{background:var(--cyan);color:#0E223C;border-color:var(--cyan)}
+/* board */
+.board{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr)) 190px;gap:10px;margin-top:-34px}
+.dh{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.dh b{display:block;font-size:17px}.dh span{font-size:13px;color:var(--mute)}
+.dh.go{background:var(--cyan);border-color:var(--cyan);color:#0E223C}.dh.go span{color:#0E223C}
+.lane{border-radius:14px;padding:12px 14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.lane b{font-size:18px;line-height:1.2}.lane small{font-size:13px;opacity:.9}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}.bar i{display:block;height:100%;background:#fff;transition:width .4s}
+.l-m{background:#015AAC}.l-t{background:#0E223C;outline:1px solid #355069}.l-b{background:#0b8fa8}
+.cell{background:var(--soft);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.task{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer;font-size:14.5px;line-height:1.5}
+.task input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.task.done{opacity:.55}.task.done .tt{text-decoration:line-through}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:9px;margin-inline-start:4px;white-space:nowrap}
+.tag.s{background:light-dark(#e3f7fb,#0d3440);color:light-dark(#056c80,#7fdcff)}
+.tag.k{background:light-dark(#fff1d6,#3a2c0c);color:light-dark(#8a5a00,#ffcf6b)}
+.launch{background:linear-gradient(180deg,light-dark(#e6f9fd,#0b2a35),var(--soft));border:2px dashed var(--cyan);border-radius:14px;padding:12px;font-size:14px}
+.launch b{display:block;margin-bottom:4px}
+.lbl{display:none}
+.hidden{display:none!important}
+/* sections */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.gate{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:14px}
+.gate .task{font-size:15px}
+.meter{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}.meter i{display:block;height:100%;background:var(--ok);transition:width .4s}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n{text-align:left;white-space:nowrap;font-weight:700}
+.rules{background:var(--soft)}
+.rules ul{margin:8px 0 0;padding-inline-start:20px}.rules li{margin-bottom:6px}
+.stop{border-inline-start:4px solid #d23b3b;padding:6px 14px;margin:0 0 14px;background:light-dark(#fff3f3,#2a1212);border-radius:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.step{border-top:4px solid var(--blue);background:var(--card);border-radius:0 0 12px 12px;padding:12px;box-shadow:0 1px 0 var(--line)}
+.step b{display:block}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+@media(max-width:900px){
+ .board{grid-template-columns:minmax(0,1fr);margin-top:0}
+ .dh,.corner{display:none}
+ .lane{flex-direction:row;align-items:center;margin-top:16px}.lane .bar{flex:1;max-width:160px}
+ .lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);padding:2px 4px}
+ .grid2,.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>3 أيام… ونبدأ مع المكاتب يوم الأحد</h1>
+    <p class="mute">خطة eazyBIM قبل الانطلاقة التجريبية: ثلاث مسارات تشتغل مع بعض، وكل مهمة تنعلّم لما تخلص.</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="sAll">0%</b><span>الإنجاز الكلي</span></div>
+    <div class="stat"><b id="sTasks">0/0</b><span>مهمة خلصت</span></div>
+    <div class="stat"><b id="sGate">0/0</b><span>شروط الأحد</span></div>
+    <div class="stat"><b id="sLeft">–</b><span id="sLeftL">يوم للانطلاقة</span></div>
+   </div>
+  </div>
+  <div class="ctl">
+   <label for="start">أول يوم في الخطة</label>
+   <input type="date" id="start" value="2026-12-10">
+   <span class="mute small" aria-hidden="true">|</span>
+   <button type="button" data-f="all" aria-pressed="true">الكل</button>
+   <button type="button" data-f="m" aria-pressed="false">التسويق</button>
+   <button type="button" data-f="t" aria-pressed="false">التقنية</button>
+   <button type="button" data-f="b" aria-pressed="false">البلوكات</button>
+   <button type="button" id="copy">انسخ ملخص للقروب</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" style="padding-top:0" aria-label="الجدول الزمني">
+ <div class="wrap">
+  <div class="board" id="board"></div>
+  <p class="small mute" style="margin-top:12px"><span class="tag s">الاستوديو</span> = أقدر أسويها أنا من الاستوديو. <span class="tag k">تسليم</span> = شي لازم ينسلّم لشخص ثاني في نفس اليوم. التعليم ينحفظ في هذا المتصفح بس.</p>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)" aria-labelledby="g">
+ <div class="wrap">
+  <h2 id="g">بوابة الأحد: ما نكلّم أي مكتب قبل ما تكتمل</h2>
+  <p class="mute">إذا ناقص شرط ليلة السبت، ينقال في القروب بالاسم والسبب، مو يوم الأحد.</p>
+  <div class="meter"><i id="gm" style="width:0"></i></div>
+  <div class="gate" id="gate"></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="d">
+ <div class="wrap grid2">
+  <div>
+   <h2 id="d">قرارات معلّقة تحتاج الإدارة</h2>
+   <p class="mute">ما توقّف التجربة، بس لازم تنحسم قبل نطلب من أحد يدفع.</p>
+   <table class="stack">
+    <thead><tr><th>القرار</th><th>اللي يجهّز</th><th>متى</th></tr></thead>
+    <tbody id="dec"></tbody>
+   </table>
+  </div>
+  <div>
+   <h2>مؤشرات التجربة</h2>
+   <p class="mute">الأرقام المستهدفة مقترح منّي، تتعدّل قبل الأحد.</p>
+   <table class="stack">
+    <thead><tr><th>المؤشر</th><th>الهدف المقترح</th></tr></thead>
+    <tbody id="kpi"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)" aria-labelledby="a">
+ <div class="wrap">
+  <h2 id="a">بعد الأحد: 7 إلى 10 أيام تجربة</h2>
+  <div class="steps" id="after"></div>
+ </div>
+</section>
+
+<section class="band rules" aria-labelledby="r">
+ <div class="wrap">
+  <h2 id="r">قواعد ثابتة طول التجربة</h2>
+  <p class="stop"><b>ممنوع أي نشر عام أو إعلان في السوشل.</b> المحتوى يتجهّز داخليًا، وينرسل للمكاتب مباشرة بس.</p>
+  <ul id="rules"></ul>
+  <p class="small mute">المصدر: اجتماعات الانطلاقة وتقرير المتابعة الشامل (ديسمبر 2026).</p>
+ </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const LANES=[
+ {k:'m',name:'التسويق',who:'فريق التسويق',cls:'l-m'},
+ {k:'t',name:'التقنية',who:'ماهر والفريق التقني',cls:'l-t'},
+ {k:'b',name:'مكتبة البلوكات',who:'أسامة',cls:'l-b'}];
+const T={
+ m:[
+  ['m11','جمع قائمة المكاتب الهندسية في الرياض (27 مكتب) في جدول: الاسم، المسؤول، الجوال، الإيميل','s'],
+  ['m12','رسالة التواصل: نسخة واتساب قصيرة ونسخة إيميل، «جرّبها مجانًا ونبي ملاحظاتك»','s'],
+  ['m13','تسجيل فيديو «استخراج أول مشروع» من المنصة (مخطط ← كميات ← ملفات)','s'],
+  ['m14','تصحيح جدول الميزات والأسعار على قرارات الاجتماع وتسليمه Excel لماهر','k'],
+  ['m21','مونتاج فيديو «استخراج أول مشروع» وفيديو تعريف موجّه للمكاتب','s'],
+  ['m22','الملف التعريفي للمكاتب PDF: الفايدة، شاشات المنصة الحقيقية، رابط التجربة','s'],
+  ['m23','تقرير مقارنة رسوم المقاول: 20 ﷼ لكل عرض أو 1% عند القبول، مع آلية حراج',''],
+  ['m24','سجل الملاحظات واستبيان قصير للمكاتب (بلهجة سعودية)','s'],
+  ['m31','مراجعة داخلية للفيديوهات الثلاثة والملف والرسالة',''],
+  ['m32','تجربة رابط الدخول بحساب جديد كأننا مكتب ما يعرف المنصة','s'],
+  ['m33','ترتيب التواصل: أول 10 مكاتب يوم الأحد، ومين يكلّم مين',''],
+  ['m34','تحديد وقت الاجتماع اليومي (ساعة) وإرساله للكل','k']],
+ t:[
+  ['t11','قفل الأخطاء اللي تمنع الحفظ أو الفتح أو التصدير',''],
+  ['t12','مراجعة أخطاء رصدها الاستوديو: «غرفة» بحدود افتراضية تمنع الحفظ، وطبقة «بيت الدمى» تسوّي جدران وهمية في الجولة',''],
+  ['t13','بدء صفحة رفع البلوكات المتعدد (اسم الملف، الفئة، مكانه)','k'],
+  ['t21','صفحة رفع التشطيبات والخامات دفعة وحدة',''],
+  ['t22','مراجعة ملاحظات اختبار الجوال (16 ملاحظة، 5 عاجلة) واختيار اللي ينصلح قبل الأحد',''],
+  ['t23','استلام جدول الأسعار ودراسته (ما ينفعّل الدفع خلال التجربة)',''],
+  ['t31','اختبار شامل للوظائف الأساسية على لابتوب وجوال، وكل خطأ مكتوب بخطواته',''],
+  ['t32','تفعيل الوصول المجاني الكامل لحسابات المكاتب',''],
+  ['t33','تشغيل ملف الأخطاء (debug) ومتابعته يوميًا من الأحد','']],
+ b:[
+  ['b11','معيار التسمية والفئات والمجلدات: اسم الملف = اسمه في جدول الكميات','s'],
+  ['b12','قائمة الأولوية لبيت عادي (150 إلى 200 نوع): صالة، نوم، مطبخ، حمامات، أبواب، نوافذ، خارجي','s'],
+  ['b13','تحديد المصادر المسموح استخدامها تجاريًا (وترك أي شي رخصته مو واضحة)',''],
+  ['b21','الدفعة الأولى: 50 بلوك منفرد، كل واحد أقل من 10 ميقا (الأفضل أقل من 5)',''],
+  ['b22','فحص كل بلوك: الحجم والاسم والفئة ومكانه (أرضية / جدار / سقف)','s'],
+  ['b31','الخامات: حجر، دهانات، أرضيات، بدقة 720 إلى 1K وبأسماء مفهومة',''],
+  ['b32','رفع تجريبي عن طريق صفحة ماهر وتجربتها داخل مشروع','k'],
+  ['b33','تقرير قصير: كم بلوك جاهز، وكم ناقص، ووش يحتاج الأسبوع الجاي','']]};
+const GATE=[
+ ['g1','فيديو التعريف بالمنصة جاهز'],['g2','فيديو رسم أول مخطط جاهز'],['g3','فيديو استخراج أول مشروع جاهز'],
+ ['g4','رسالة التواصل معتمدة'],['g5','الملف التعريفي PDF جاهز'],['g6','قائمة المكاتب كاملة بأرقامها'],
+ ['g7','رابط التجربة يشتغل بحساب جديد'],['g8','الحفظ والفتح والتصدير بدون أخطاء'],['g9','سجل الملاحظات جاهز'],
+ ['g10','وقت الاجتماع اليومي محدد']];
+const DEC=[
+ ['رسوم المقاول: 20 ﷼ لكل عرض أو 1% عند القبول','التسويق (تقرير مقارنة)','اليوم الثاني'],
+ ['المعايير والواقع الافتراضي: مجانية مثل ما قال الاجتماع، والتسعير المعتمد يقول مدفوعة','التسويق والإدارة','اليوم الأول'],
+ ['مدة التجربة المجانية وهل نطلب البطاقة','الإدارة','بعد التجربة'],
+ ['الأسعار النهائية ونسبة خصم الإطلاق','الإدارة','بعد ملاحظات المكاتب'],
+ ['الأرقام المستهدفة لمؤشرات التجربة','الإدارة','قبل الأحد']];
+const KPI=[
+ ['مكاتب تواصلنا معها','27'],['وافقت تجرّب','15'],['سجّلت دخول','12'],['استخدمت المنصة فعليًا','8'],
+ ['مشاريع انسوت','10'],['خلّصوا مهمة بدون مساعدة','5'],['أخطاء أساسية انصلحت','100%'],['يبون يكمّلون بعد التجربة','5']];
+const AFTER=[
+ ['الأحد','أول 10 مكاتب: رسالة ثم اتصال، وإرسال الفيديوهات والملف ورابط التجربة.'],
+ ['الاثنين والثلاثاء','باقي المكاتب، ومتابعة اللي سجّل: هل فعلًا استخدم؟ وش وقّفه؟'],
+ ['كل يوم، ساعة','الاجتماع: ملاحظات اليوم، المتكرر، الأولوية، المسؤول. والأخطاء مكتوبة، مو كلام.'],
+ ['بعد 7 إلى 10 أيام','تقرير للإدارة بالأرقام والملاحظات، وقرار: نوسّع، نمدّد، أو نصلّح أول.']];
+const RULES=[
+ 'المكاتب في الرياض أول (20 إلى 30)، ومجانًا خلال التجربة، والتواصل مباشر: واتساب وإيميل واتصال وزيارة.',
+ 'نسجّل الملاحظة مثل ما قالها المكتب، بدون دفاع عن المنصة ولا تبرير.',
+ 'أي تعديل يطلع للمكاتب بعد الانطلاقة يحتاج تعميد.',
+ 'لا وعود ما انثبتت: لا أرقام أداء، ولا ميزات «قريبًا» على أنها موجودة.',
+ 'الأخطاء نوعين: تمنع الاستخدام (تنصلح قبل التوسع)، وتحسينات (لخطة لاحقة).',
+ 'الاسم يُكتب eazyBIM، و«التخطيط 2D» و«التصميم 3D» ميزتين منفصلتين.'];
+
+const KEY='eazybim-3days-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const parse=v=>{const [y,m,d]=(v||'2026-12-10').split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=(d,o)=>d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',o);
+if(st._start)$('start').value=st._start;
+
+const task=([id,txt,tag])=>`<label class="task${st[id]?' done':''}"><input type="checkbox" data-id="${id}"${st[id]?' checked':''}><span class="tt">${esc(txt)}${tag==='s'?'<span class="tag s">الاستوديو</span>':tag==='k'?'<span class="tag k">تسليم</span>':''}</span></label>`;
+
+function render(){
+ const s=parse($('start').value),days=[0,1,2].map(i=>add(s,i)),go=add(s,3);
+ let h='<div class="corner"></div>'+days.map((d,i)=>`<div class="dh"><b>اليوم ${['الأول','الثاني','الثالث'][i]}</b><span>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</span></div>`).join('')
+  +`<div class="dh go"><b>الانطلاقة</b><span>${fmt(go,{weekday:'long',day:'numeric',month:'long'})}</span></div>`;
+ for(const L of LANES){
+  const list=T[L.k];
+  h+=`<div class="lane ${L.cls}" data-lane="${L.k}"><div><b>${L.name}</b><br><small>${L.who}</small></div><div class="bar"><i data-bar="${L.k}"></i></div></div>`;
+  [1,2,3].forEach((n,i)=>{h+=`<div class="cell" data-lane="${L.k}"><span class="lbl">اليوم ${['الأول','الثاني','الثالث'][i]} · ${fmt(days[i],{weekday:'long'})}</span>${list.filter(t=>t[0][1]==n).map(task).join('')}</div>`});
+  h+=`<div class="launch" data-lane="${L.k}"><b>يوم ${fmt(go,{weekday:'long'})}</b>${{m:'أول 10 مكاتب، والرسالة والفيديوهات والملف ينرسلون.',t:'مراقبة ملف الأخطاء، وأي خطأ أساسي ينصلح نفس اليوم.',b:'الدفعة الأولى داخل المنصة، والإضافة تكمل يوميًا.'}[L.k]}</div>`;
+ }
+ $('board').innerHTML=h;
+ $('gate').innerHTML=GATE.map(([id,t])=>task([id,t,''])).join('');
+ $('dec').innerHTML=DEC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+ $('kpi').innerHTML=KPI.map(([a,b])=>`<tr><td>${esc(a)}</td><td class="n">${esc(b)}</td></tr>`).join('');
+ $('after').innerHTML=AFTER.map(([a,b])=>`<div class="step"><b>${esc(a)}</b><span class="small">${esc(b)}</span></div>`).join('');
+ $('rules').innerHTML=RULES.map(r=>`<li>${esc(r)}</li>`).join('');
+ applyFilter();stats();
+}
+function stats(){
+ const all=Object.values(T).flat();let done=0;
+ for(const L of LANES){const l=T[L.k],d=l.filter(t=>st[t[0]]).length;done+=d;const b=document.querySelector(`[data-bar="${L.k}"]`);if(b)b.style.width=Math.round(d/l.length*100)+'%'}
+ const g=GATE.filter(x=>st[x[0]]).length;
+ $('sAll').textContent=Math.round(done/all.length*100)+'%';
+ $('sTasks').textContent=done+'/'+all.length;
+ $('sGate').textContent=g+'/'+GATE.length;$('gm').style.width=Math.round(g/GATE.length*100)+'%';
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),go=add(parse($('start').value),3);
+ const left=Math.round((go-today)/864e5);
+ $('sLeft').textContent=left>0?left:left===0?'اليوم':'بدأت';
+ $('sLeftL').textContent=left>0?(left===1?'يوم للانطلاقة':'أيام للانطلاقة'):'الانطلاقة';
+}
+let filter='all';
+function applyFilter(){document.querySelectorAll('#board [data-lane]').forEach(e=>e.classList.toggle('hidden',filter!=='all'&&e.dataset.lane!==filter));
+ document.querySelectorAll('#board .dh,#board .corner').forEach(e=>e.classList.toggle('hidden',false))}
+
+document.addEventListener('change',e=>{
+ const c=e.target;
+ if(c.matches('input[data-id]')){st[c.dataset.id]=c.checked;if(!c.checked)delete st[c.dataset.id];c.closest('.task').classList.toggle('done',c.checked);save();stats()}
+ if(c.id==='start'){st._start=c.value;save();render()}
+});
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));applyFilter()}));
+$('copy').addEventListener('click',async()=>{
+ const s=parse($('start').value);let out='خطة eazyBIM للثلاث أيام قبل الانطلاقة ('+fmt(add(s,3),{weekday:'long',day:'numeric',month:'long'})+')\n';
+ for(const L of LANES){const l=T[L.k];out+=`\n${L.name} (${L.who}): ${l.filter(t=>st[t[0]]).length}/${l.length}\n`;
+  for(const t of l)out+=(st[t[0]]?'✅ ':'⬜ ')+t[1]+'\n'}
+ out+=`\nشروط الأحد: ${GATE.filter(x=>st[x[0]]).length}/${GATE.length}\n`;
+ for(const g of GATE)if(!st[g[0]])out+='⬜ '+g[1]+'\n';
+ try{await navigator.clipboard.writeText(out);toast('انسخ الملخص، الصقه في القروب')}catch(e){toast('ما قدرت أنسخ، جرّب مرة ثانية')}
+});
+let tm;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
+render();
+}
+</script>
+</body>
+</html>
