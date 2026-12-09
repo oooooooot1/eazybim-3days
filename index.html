@@ -9,16 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: work plan for a team, calm and direct, like a site supervisor's board
+/* THEME: light only (brand rule), header always navy with white text
+   VOICE: work plan for a team, calm and direct, like a site supervisor's board
    IDEA: a construction schedule board (جدول زمني) — lanes x days, ending at the launch milestone
    PICTURE: the board itself: three lanes across three days, a launch column at the end, progress filling each lane
    COLOUR and TYPE: eazyBIM navy / brand blue / cyan on white; Cairo 800 titles, Cairo body
    LAYOUT: title + live progress, then board, then Sunday gate, decisions, after-launch, rules */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#08131f);--ink:light-dark(#0E223C,#e8f1fa);--mute:light-dark(#4d6178,#9fb3c8);
 --line:light-dark(#CFDBE8,#1f3348);--soft:light-dark(#f2f7fc,#0e1e30);--card:light-dark(#ffffff,#0f2235);
 --blue:light-dark(#015AAC,#4aa3f0);--navy:light-dark(#0E223C,#cfe0f2);--cyan:#22C3E0;--ok:light-dark(#0a7a55,#3fd19b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -26,8 +27,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,"Segoe 
 h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 6px;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin:0 0 6px;font-weight:800;text-wrap:balance}
 p{margin:0 0 10px;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}
-.top{background:var(--navy);color:var(--bg)}
-.top .mute{color:light-dark(#b9cde3,#355069)}
+.top{background:#0E223C;color:#fff}
+.top .mute{color:#b9cde3}
 .head{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
 .stats{display:flex;flex-wrap:wrap;gap:22px}
 .stat b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;font-weight:800;color:var(--cyan)}
